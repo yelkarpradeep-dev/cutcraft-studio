@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#15171b" />
+  <meta name="description" content="CutCraft Studio — Free Android-friendly AI video director, script builder, voiceover studio, prompt advisor, color grader, and video editor." />
+  <title>CutCraft Studio — Free AI Video Director &amp; Editor</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icon.svg" alt="" class="brand-mark" />
+      <div class="brand-text">
+        <span class="brand-name">CutCraft Studio</span>
+        <span class="brand-sub" id="headerProjectTitle">Edit Like a Pro on Android</span>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="Studio navigation">
+      <button class="nav-pill active" data-tab="script">1. Script</button>
+      <button class="nav-pill" data-tab="voice">2. Voice &amp; Audio</button>
+      <button class="nav-pill" data-tab="scenes">3. Director &amp; Prompts</button>
+      <button class="nav-pill" data-tab="editor">4. Editor &amp; Grade</button>
+      <button class="nav-pill" data-tab="guide">Models &amp; Guide</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span class="ratio-badge" id="headerRatioBadge">9:16</span>
+      <button class="btn-icon" id="btnOpenSettings" title="Free API keys &amp; Settings" aria-label="Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+      <button class="btn btn-primary btn-sm" id="btnOpenExport">Export</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== TAB 1: SCRIPT STUDIO ==================== -->
+    <section class="tab-panel active" id="tab-script">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Script Studio</h1>
+          <p class="page-desc">Start with an idea or paste your own script. CutCraft structures hooks, pacing, transitions, sound cues, and AI video prompts automatically.</p>
+        </div>
+        <div class="segmented" role="tablist">
+          <button class="seg-btn active" data-script-mode="guided">Make Me a Script</button>
+          <button class="seg-btn" data-script-mode="paste">I Have a Script</button>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="grid-2">
+          <div class="field">
+            <label for="inTitle">Project Title</label>
+            <input class="input" id="inTitle" type="text" placeholder="e.g. 5 Study Hacks That Actually Work" />
+          </div>
+          <div class="field">
+            <label for="inTopic">Video Topic / Idea</label>
+            <input class="input" id="inTopic" type="text" placeholder="e.g. editing viral videos on a phone" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="field">
+            <label for="inRatio">Platform &amp; Format</label>
+            <select class="select" id="inRatio">
+              <option value="9:16">9:16 Shorts / Reels</option>
+              <option value="16:9">16:9 YouTube</option>
+              <option value="1:1">1:1 Square Post</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inStyle">Editing Style</label>
+            <select class="select" id="inStyle">
+              <option value="viral">Fast Viral Hook</option>
+              <option value="documentary">Moody Documentary</option>
+              <option value="cinematic">Cinematic Story</option>
+              <option value="educational">Student / Explainer</option>
+              <option value="product">Product / Ad</option>
+              <option value="motivation">Motivation / Essay</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inLanguage">Language</label>
+            <select class="select" id="inLanguage">
+              <option value="english">English</option>
+              <option value="hinglish">Hinglish</option>
+              <option value="hindi">Hindi</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="guidedPane" style="margin-top:12px;">
+          <div class="grid-2">
+            <div class="field">
+              <label for="inDuration">Target Video Length</label>
+              <select class="select" id="inDuration">
+                <option value="15">15 seconds (Punchy Reel)</option>
+                <option value="30" selected>30 seconds (Viral Short)</option>
+                <option value="60">60 seconds (Story Short)</option>
+                <option value="120">2 minutes (YouTube Mini)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="inAudience">Audience / Vibe (Optional)</label>
+              <input class="input" id="inAudience" type="text" placeholder="e.g. college students in India" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <button class="btn btn-primary" id="btnBuildScript">Build Pro Script &amp; Full Edit Plan</button>
+            <button class="btn btn-secondary" id="btnGeminiScript">Generate with Gemini AI (Free Key)</button>
+          </div>
+        </div>
+
+        <div id="pastePane" style="display:none;margin-top:12px;">
+          <div class="field">
+            <label for="pasteScriptArea">Paste your script (one line per scene, or full paragraph)</label>
+            <textarea class="textarea" id="pasteScriptArea" rows="6" placeholder="Paste your full script here..."></textarea>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn btn-primary" id="btnSplitPaste">Auto-Split Into Timed Scenes</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Pro Retention Diagnostics</h2>
+        <p class="section-sub">Scored live using proven short-form &amp; documentary editing pacing rules.</p>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-label">Retention Score</div>
+            <div class="metric-val amber mono" id="mScore">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Length</div>
+            <div class="metric-val mono" id="mDuration">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Avg Shot Length</div>
+            <div class="metric-val teal mono" id="mAvgCut">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Scenes</div>
+            <div class="metric-val mono" id="mScenes">—</div>
+          </div>
+        </div>
+        <ul class="tips-list" id="retentionTips"></ul>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 2: VOICE & AUDIO ==================== -->
+    <section class="tab-panel" id="tab-voice">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Voiceover &amp; Music Lab</h1>
+          <p class="page-desc">Record your own voice on Android, upload an AI voiceover MP3, or test timing with free built-in speech.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">Record Your Own Voice (or Upload MP3/M4A)</h2>
+        <p class="section-sub">Recorded audio automatically feeds straight into the Editor timeline.</p>
+        <div class="rec-bar">
+          <button class="btn btn-primary" id="btnRecordMic">Record Voiceover</button>
+          <span class="timecode" id="recTimerDisplay">00:00.0</span>
+          <div class="meter" aria-label="Microphone level"><div class="meter-fill" id="micMeterFill"></div></div>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+            Upload Audio
+            <input type="file" accept="audio/*" hidden id="uploadVoInput" />
+          </label>
+        </div>
+
+        <div class="audio-pill" id="voCurrentBox" style="display:none;">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:12px;color:var(--teal);" id="voCurrentName">Voiceover loaded</strong>
+            <button class="btn btn-teal btn-sm" id="btnAutoSyncVO">Auto-Sync Scene Timings</button>
+          </div>
+          <audio id="voAudioEl" controls></audio>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Want an AI Voiceover Instead?</h2>
+        <p class="section-sub">Test pacing immediately with your phone's built-in voice, or copy clean script for free studio AI voice tools.</p>
+        <textarea class="textarea" id="voScriptPreview" rows="4" readonly></textarea>
+        <div class="grid-3" style="margin-top:10px;align-items:end;">
+          <div class="field">
+            <label for="ttsVoiceSelect">Built-in Preview Voice</label>
+            <select class="select" id="ttsVoiceSelect"></select>
+          </div>
+          <div class="field">
+            <label for="ttsRate">Reading Speed</label>
+            <select class="select" id="ttsRate">
+              <option value="0.92">0.92× Documentary Calm</option>
+              <option value="1.05" selected>1.05× Natural Creator</option>
+              <option value="1.18">1.18× Fast Shorts</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-sm" id="btnPreviewTTS">▶ Preview</button>
+            <button class="btn btn-secondary btn-sm" id="btnStopTTS">Stop</button>
+            <button class="btn btn-primary btn-sm" id="btnCopyVoScript">Copy Script</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Background Music &amp; Auto-Ducking</h2>
+        <p class="section-sub">Recommended mood: <strong style="color:var(--amber);" id="recommendedMusicMood">Punchy Trap</strong></p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+            Upload Music Track (MP3/WAV)
+            <input type="file" accept="audio/*" hidden id="uploadMusicInput" />
+          </label>
+          <a class="btn btn-secondary btn-sm" id="linkPixabayMusic" href="https://pixabay.com/music/" target="_blank" rel="noopener">Find on Pixabay Music ↗</a>
+          <a class="btn btn-secondary btn-sm" href="https://studio.youtube.com/" target="_blank" rel="noopener">YouTube Audio Library ↗</a>
+        </div>
+
+        <div class="audio-pill" id="musicCurrentBox" style="display:none;">
+          <strong style="font-size:12px;color:var(--amber);" id="musicCurrentName">Music loaded</strong>
+          <audio id="musicAudioEl" controls loop></audio>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="slider-row">
+            <div class="slider-head"><span>Voiceover Volume</span><span id="voVolVal">100%</span></div>
+            <input type="range" id="voVolSlider" min="0" max="100" value="100" />
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Music Volume</span><span id="musicVolVal">36%</span></div>
+            <input type="range" id="musicVolSlider" min="0" max="100" value="36" />
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">
+          <input type="checkbox" id="autoDuckToggle" checked style="accent-color:var(--amber);" />
+          Auto-duck music volume down while voiceover plays (pro mixing rule)
+        </label>
+      </section>
+    </section>
+
+    <!-- ==================== TAB 3: DIRECTOR & PROMPTS ==================== -->
+    <section class="tab-panel" id="tab-scenes">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Director &amp; AI Prompts</h1>
+          <p class="page-desc">Every scene includes ready-to-copy AI video &amp; image prompts, the best free/cheap model right now, free stock search links, and clip upload.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnAddScene">+ Add Scene</button>
+      </div>
+      <div class="scene-list" id="sceneList"></div>
+    </section>
+
+    <!-- ==================== TAB 4: EDITOR & COLOR GRADE ==================== -->
+    <section class="tab-panel" id="tab-editor">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Editor &amp; Color Grade</h1>
+          <p class="page-desc">Trim, transition, animate captions, color grade with before/after compare, add SFX, preview live, and export right on your phone.</p>
+        </div>
+      </div>
+
+      <div class="editor-layout">
+        <div>
+          <div class="preview-stage">
+            <div class="canvas-wrap">
+              <canvas id="editorCanvas" width="540" height="960"></canvas>
+            </div>
+            <div class="transport">
+              <div class="transport-left">
+                <button class="btn btn-primary btn-sm" id="playPauseBtn">Play</button>
+                <button class="btn btn-secondary btn-sm" id="restartBtn">↺</button>
+              </div>
+              <span class="timecode" id="timecodeDisplay">00:00.0 / 00:00.0</span>
+            </div>
+          </div>
+
+          <div class="timeline-box">
+            <input type="range" class="timeline-scrubber" id="timelineScrub" min="0" max="10" step="0.05" value="0" aria-label="Playhead scrubber" />
+            <div class="timeline-scroll">
+              <div class="timeline-track-area">
+                <div class="track-row">
+                  <span class="track-label">Video</span>
+                  <div class="track-clips" id="tlClipsRow"></div>
+                </div>
+                <div class="track-row">
+                  <span class="track-label">Caps</span>
+                  <div class="tl-lane-bar tl-lane-cap" id="tlCapLane"></div>
+                </div>
+                <div class="track-row">
+                  <span class="track-label">Voice</span>
+                  <div class="tl-lane-bar tl-lane-vo" id="tlVoLane"></div>
+                </div>
+                <div class="track-row" style="margin-bottom:0;">
+                  <span class="track-label">Music</span>
+                  <div class="tl-lane-bar tl-lane-music" id="tlMusicLane"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="section" style="margin-bottom:0;">
+          <div class="inspector-tabs">
+            <button class="insp-tab active" data-insp="clip">Clip &amp; Trim</button>
+            <button class="insp-tab" data-insp="grade">Color Grade</button>
+            <button class="insp-tab" data-insp="gfx">Captions &amp; GFX</button>
+            <button class="insp-tab" data-insp="sfx">SFX Pads</button>
+          </div>
+          <div id="inspectorBody"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MODELS & ANDROID GUIDE ==================== -->
+    <section class="tab-panel" id="tab-guide">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">2026 Free Model Guide &amp; How to Use on Android</h1>
+          <p class="page-desc">Up-to-date as of December 2026. Zero coding needed to install and keep this app free forever.</p>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">How to Put This App on Your Android Phone (Free, 2 Minutes)</h2>
+        <ol class="steps-list">
+          <li><strong>Get the folder:</strong> Download or save the <code>cutcraft-studio</code> folder (the HTML, CSS, JS, icon, and manifest files).</li>
+          <li><strong>Host it for $0:</strong> On your phone or laptop browser, open <strong>Netlify Drop</strong> (<code>app.netlify.com/drop</code>) or <strong>GitHub Pages</strong>, drag-and-drop the folder — you instantly get a private <code>https://...</code> link.</li>
+          <li><strong>Install like a real app:</strong> Open your link in <strong>Chrome on Android</strong> → tap the <strong>⋮ menu</strong> → tap <strong>"Add to Home screen"</strong> / <strong>"Install app"</strong>. It now opens full-screen with its own icon and works offline!</li>
+          <li><strong>Pro workflow tip:</strong> Generate script + prompts here → make hero clips free on Google Flow / Leonardo.Ai / Pexels → attach them inside <em>Editor &amp; Grade</em> for quick exports — OR download the <strong>.SRT captions + Edit Blueprint</strong> and finish long 4K videos smoothly in <strong>VN Video Editor</strong> or <strong>YouTube Create</strong> (both free, no watermark, available in India!).</li>
+        </ol>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Best Free &amp; Low-Cost AI Video Models (Dec 2026)</h2>
+        <p class="section-sub">Quotas change often — always check the free daily credits shown on the tool's site.</p>
+        <div class="guide-grid" id="guideVideoModels"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Best Free AI Image Models (Dec 2026)</h2>
+        <p class="section-sub">Pro trick: generate a great image first, then animate it — fewer wasted credits and sharper faces.</p>
+        <div class="guide-grid" id="guideImageModels"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Best Free AI Voiceover Tools (Dec 2026)</h2>
+        <div class="guide-grid" id="guideVoiceModels"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Best Free Music Libraries &amp; Android Companion Editors</h2>
+        <div class="guide-grid" id="guideMusicSources"></div>
+        <hr class="divider" />
+        <div class="guide-grid" id="guideAndroidApps"></div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="bottom-tab active" data-tab="script">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+      <span>Script</span>
+    </button>
+    <button class="bottom-tab" data-tab="voice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+      <span>Voice</span>
+    </button>
+    <button class="bottom-tab" data-tab="scenes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="8" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="16" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      <span>Scenes</span>
+    </button>
+    <button class="bottom-tab" data-tab="editor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>Editor</span>
+    </button>
+    <button class="bottom-tab" data-tab="guide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Guide</span>
+    </button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settingsTitle">Optional Free API Keys &amp; Data</h2>
+        <button class="btn-icon" data-close-modal="#settingsModal" aria-label="Close">×</button>
+      </div>
+      <p class="section-sub">100% optional! CutCraft works out of the box without any keys. Keys are stored only inside your own phone browser.</p>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="keyGemini">Google Gemini API Key (free tier from aistudio.google.com)</label>
+        <input class="input" id="keyGemini" type="password" placeholder="AIza..." />
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label for="keyPexels">Pexels API Key (free from pexels.com/api for live stock search)</label>
+        <input class="input" id="keyPexels" type="password" placeholder="Optional Pexels key" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+        <button class="btn btn-danger btn-sm" id="btnResetDemo">Reset Sample Project</button>
+        <button class="btn btn-primary btn-sm" id="btnSaveKeys">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="exportTitle">Export Video &amp; Pro Files</h2>
+        <button class="btn-icon" data-close-modal="#exportModal" aria-label="Close">×</button>
+      </div>
+      <p class="section-sub" id="exportStatusText">Ready to render right on your device (0 server cost).</p>
+      <div class="progress-wrap"><div class="progress-bar" id="exportProgressBar"></div></div>
+      <button class="btn btn-primary btn-block" id="btnExportVideo" style="margin-bottom:10px;">Render &amp; Download Video (WebM / MP4)</button>
+      <p style="font-size:11px;color:var(--text-muted);margin:0 0 12px;">Tip: Video plays through once in real time while recording canvas + voice + music + SFX. Best for Shorts/Reels under 60s on Android Chrome.</p>
+      <hr class="divider" />
+      <div class="grid-2">
+        <button class="btn btn-secondary btn-sm" id="btnExportSRT">Download Captions (.SRT)</button>
+        <button class="btn btn-secondary btn-sm" id="btnExportSheet">Download Prompt Pack (.MD)</button>
+        <button class="btn btn-secondary btn-sm" id="btnExportJSON">Save Project Backup (.JSON)</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+          Load Backup (.JSON)
+          <input type="file" accept="application/json" hidden id="importProjectInput" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./editor.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

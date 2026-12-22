@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="CutCraft Studio icon">
+  <rect width="512" height="512" rx="112" fill="#121417"/>
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="#1b1e23" stroke="#2d323b" stroke-width="6"/>
+  <rect x="116" y="132" width="280" height="72" rx="18" fill="#f59e0b"/>
+  <path d="M168 132 L138 204 M228 132 L198 204 M288 132 L258 204 M348 132 L318 204" stroke="#121417" stroke-width="14" stroke-linecap="round"/>
+  <rect x="116" y="220" width="280" height="164" rx="22" fill="#121417" stroke="#f59e0b" stroke-width="8"/>
+  <path d="M222 256 L316 302 L222 348 Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="366" cy="356" r="10" fill="#2dd4bf"/>
+</svg>

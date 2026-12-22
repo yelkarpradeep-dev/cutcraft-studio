@@ -1,0 +1,19 @@
+{
+  "name": "CutCraft Studio — AI Video Director & Editor",
+  "short_name": "CutCraft",
+  "description": "Free mobile-first AI video director, script builder, prompt advisor, stock finder, voiceover studio, color grader, and video editor.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0e0f11",
+  "theme_color": "#16181c",
+  "categories": ["photo", "video", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
